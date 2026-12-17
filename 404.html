@@ -84,6 +84,14 @@
       if (/android/i.test(navigator.userAgent)) {
         location.replace('intent://pin/' + at + '#Intent;scheme=pistebuddy;package=com.pistebuddy.app;' +
           'S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=com.pistebuddy.app') + ';end');
+      } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+        // iPhone (Brad, 2026-12-17: "It should just send them to the App Store"). With the app
+        // installed iOS opens it and this page never loads, so whoever is here almost always lacks it.
+        location.replace('https://apps.apple.com/app/id6814235128');
+      } else {
+        // A computer: there is no app to open.
+        document.getElementById('lede').textContent = 'Open this link on your phone to see this spot in PisteBuddy and get a route to it.';
+        document.getElementById('open').hidden = true;
       }
     } else {
       // A bare /add/ (or any other missing page) carries nothing to hand the app.
