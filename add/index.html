@@ -69,6 +69,22 @@
         location.replace('intent://add/' + token + '#Intent;scheme=pistebuddy;package=com.pistebuddy.app;' +
           'S.browser_fallback_url=' + encodeURIComponent(play) + ';end');
       }
+    } else if (/^\/pin\//.test(location.pathname)) {
+      // A shared pin (2026-12-17): /pin/<lat>,<lon>. Same hand-over as an invite. Only digits get
+      // through, so nothing else in the address can reach the app or this page.
+      var pin = /^\/pin\/(-?\d{1,2}(?:\.\d{1,8})?)(?:,|%2C)(-?\d{1,3}(?:\.\d{1,8})?)\/?$/i.exec(location.pathname);
+      document.title = 'Shared pin · PisteBuddy';
+      document.getElementById('title').textContent = pin ? 'Shared pin' : 'Link not found';
+      document.getElementById('lede').textContent = pin
+        ? 'Open PisteBuddy to see this spot on the map and get a route to it.'
+        : 'This pin link is incomplete. Ask your friend to send it again.';
+      if (!pin) { document.getElementById('open').hidden = true; return; }
+      var at = pin[1] + ',' + pin[2];
+      document.getElementById('open').href = 'pistebuddy://pin/' + at;
+      if (/android/i.test(navigator.userAgent)) {
+        location.replace('intent://pin/' + at + '#Intent;scheme=pistebuddy;package=com.pistebuddy.app;' +
+          'S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=com.pistebuddy.app') + ';end');
+      }
     } else {
       // A bare /add/ (or any other missing page) carries nothing to hand the app.
       document.getElementById('title').textContent = 'Link not found';
