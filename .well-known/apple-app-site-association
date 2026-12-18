@@ -4,7 +4,8 @@
       {
         "appIDs": ["NL74PV6GPM.com.pistebuddy.app"],
         "components": [
-          { "/": "/add/*", "comment": "Friend invite: https://link.pistebuddyapp.com/add/<token>" }
+          { "/": "/add/*", "comment": "Friend invite: https://link.pistebuddyapp.com/add/<token>" },
+          { "/": "/pin/*", "comment": "Shared pin: https://link.pistebuddyapp.com/pin/<lat>,<lon>" }
         ]
       }
     ]
