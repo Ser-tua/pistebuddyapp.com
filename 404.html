@@ -76,7 +76,7 @@
       document.title = 'Shared pin · PisteBuddy';
       document.getElementById('title').textContent = pin ? 'Shared pin' : 'Link not found';
       document.getElementById('lede').textContent = pin
-        ? 'Open PisteBuddy to see this spot on the map and get a route to it.'
+        ? 'Open PisteBuddy to view this pinned location.'
         : 'This pin link is incomplete. Ask your friend to send it again.';
       if (!pin) { document.getElementById('open').hidden = true; return; }
       var at = pin[1] + ',' + pin[2];
