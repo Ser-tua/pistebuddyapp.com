@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Friend invite · PisteBuddy</title>
+<title>PisteBuddy</title>
 <link rel="icon" href="/get-assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,10 +74,10 @@
       // through, so nothing else in the address can reach the app or this page.
       var pin = /^\/pin\/(-?\d{1,2}(?:\.\d{1,8})?)(?:,|%2C)(-?\d{1,3}(?:\.\d{1,8})?)\/?$/i.exec(location.pathname);
       document.title = 'Shared pin · PisteBuddy';
-      document.getElementById('title').textContent = pin ? 'Shared pin' : 'Link not found';
+      document.getElementById('title').textContent = pin ? 'A pin has been shared with you' : 'Link not found';
       document.getElementById('lede').textContent = pin
         ? 'Open PisteBuddy to view this pinned location.'
-        : 'This pin link is incomplete. Ask your friend to send it again.';
+        : 'This link is incomplete. Ask for it to be sent again.';
       if (!pin) { document.getElementById('open').hidden = true; return; }
       var at = pin[1] + ',' + pin[2];
       document.getElementById('open').href = 'pistebuddy://pin/' + at;
@@ -90,7 +90,7 @@
         location.replace('https://apps.apple.com/app/id6814235128');
       } else {
         // A computer: there is no app to open.
-        document.getElementById('lede').textContent = 'Open this link on your phone to see this spot in PisteBuddy and get a route to it.';
+        document.getElementById('lede').textContent = 'Open this link on your phone to see it on the map.';
         document.getElementById('open').hidden = true;
       }
     } else {
